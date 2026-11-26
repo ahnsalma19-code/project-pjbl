@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stop Narkoba</title>
+  <meta name="description" content="Media edukasi bahaya narkoba untuk remaja.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --background: #f7f9fc;
+      --card: #ffffff;
+      --primary: #263754;
+      --primary-light: #516078;
+      --secondary: #c9d5e8;
+      --accent: #e8eef8;
+      --highlight: #e85f45;
+      --highlight-soft: #fff0ec;
+      --success: #279b62;
+      --text: #202b3c;
+      --border: #e5eaf1;
+      --shadow: 0 4px 18px rgba(38, 55, 84, 0.07);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      background: var(--background);
+      color: var(--text);
+      font-family: "Plus Jakarta Sans", sans-serif;
+    }
+
+    button,
+    select {
+      font: inherit;
+    }
+
+    button,
+    a {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .container {
+      width: min(1120px, calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    header {
+      background: var(--card);
+      box-shadow: 0 2px 10px rgba(38, 55, 84, 0.05);
+    }
+
+    .navbar {
+      min-height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--primary);
+      font-weight: 700;
+      cursor: pointer;
+      border: 0;
+      background: none;
+    }
+
+    .brand-dot {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--primary);
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .nav-button {
+      border: 0;
+      background: none;
+      color: var(--primary);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .nav-button:hover,
+    .nav-button.active {
+      color: var(--highlight);
+    }
+
+    main {
+      flex: 1;
+      padding: 64px 0 80px;
+    }
+
+    .page {
+      display: none;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h1,
+    h2 {
+      font-family: "Lexend", sans-serif;
+    }
+
+    .hero-title,
+    .page-title {
+      color: var(--primary);
+      line-height: 1.2;
+    }
+
+    .hero-title {
+      max-width: 750px;
+      font-size: clamp(38px, 6vw, 60px);
+    }
+
+    .page-title {
+      font-size: clamp(32px, 5vw, 46px);
+    }
+
+    .highlight {
+      color: var(--highlight);
+    }
+
+    .hero-description,
+    .page-description {
+      max-width: 470px;
+      margin-top: 20px;
+      color: var(--primary-light);
+      font-size: 14px;
+      line-height: 1.8;
+    }
+
+    .button-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-top: 30px;
+    }
+
+    .button {
+      border: 0;
+      border-radius: 999px;
+      padding: 13px 28px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.2s, opacity 0.2s;
+    }
+
+    .button:hover {
+      opacity: 0.9;
+      transform: translateY(-2px);
+    }
+
+    .button-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .button-secondary {
+      background: var(--secondary);
+      color: var(--primary);
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 80px;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 26px;
+      box-shadow: var(--shadow);
+    }
+
+    .feature-card {
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 24px rgba(38, 55, 84, 0.11);
+    }
+
+    .icon {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--accent);
+      color: var(--primary);
+      font-size: 21px;
+    }
+
+    .card h2 {
+      margin-top: 16px;
+      color: var(--primary);
+      font-size: 22px;
+    }
+
+    .card p {
+      margin-top: 10px;
+      color: var(--primary-light);
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    .text-link {
+      display: inline-block;
+      margin-top: 20px;
+      border: 0;
+      background: none;
+      color: var(--primary);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .text-link:hover {
+      color: var(--highlight);
+    }
+
+    .education-list {
+      display: grid;
+      gap: 24px;
+      margin-top: 40px;
+    }
+
+    .education-card {
+      display: flex;
+      gap: 18px;
+    }
+
+    .education-card ul {
+      margin-top: 12px;
+      padding-left: 20px;
+      font-size: 14px;
+      line-height: 1.9;
+    }
+
+    .icon-warning {
+      background: var(--highlight);
+      color: #ffffff;
+    }
+
+    .icon-success {
+      background: var(--success);
+      color: #ffffff;
+    }
+
+    .two-columns {
+      display: grid;
+      grid-template-columns: 3fr 2fr;
+      gap: 28px;
+      align-items: start;
+      margin-top: 40px;
+    }
+
+    .question {
+      display: block;
+      margin-bottom: 24px;
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.7;
+    }
+
+    select {
+      width: 100%;
+      margin-top: 10px;
+      border: 0;
+      border-radius: 8px;
+      padding: 12px;
+      background: #edf0f4;
+      color: var(--text);
+      outline: none;
+    }
+
+    select:focus {
+      box-shadow: 0 0 0 3px rgba(38, 55, 84, 0.15);
+    }
+
+    .submit-button {
+      width: 100%;
+      border-radius: 8px;
+    }
+
+    .result {
+      display: none;
+      margin-top: 20px;
+      border-radius: 8px;
+      padding: 16px;
+      background: var(--accent);
+      color: var(--primary);
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    .note {
+      border-radius: 14px;
+      padding: 24px;
+      background: var(--accent);
+    }
+
+    .note.warning {
+      border: 1px solid rgba(232, 95, 69, 0.35);
+      background: var(--highlight-soft);
+    }
+
+    .note h2 {
+      color: var(--primary);
+      font-size: 18px;
+    }
+
+    .note.warning h2 {
+      color: var(--highlight);
+    }
+
+    .note p {
+      margin-top: 10px;
+      font-size: 14px;
+      line-height: 1.8;
+    }
+
+    .help-list {
+      display: grid;
+      gap: 16px;
+    }
+
+    .help-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    footer {
+      padding: 18px 20px;
+      background: var(--primary);
+      color: #ffffff;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+    }
+
+    @media (max-width: 760px) {
+      .navbar {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 18px 0;
+      }
+
+      nav {
+        width: 100%;
+        justify-content: space-between;
+        gap: 10px;
+      }
+
+      main {
+        padding-top: 42px;
+      }
+
+      .cards,
+      .two-columns {
+        grid-template-columns: 1fr;
+      }
+
+      .cards {
+        margin-top: 50px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="container navbar">
+      <button class="brand" data-page="home">
+        <span class="brand-dot"></span>
+        Stop Narkoba
+      </button>
+
+      <nav>
+        <button class="nav-button active" data-page="home">Home</button>
+        <button class="nav-button" data-page="edukasi">Edukasi</button>
+        <button class="nav-button" data-page="deteksi">Deteksi</button>
+        <button class="nav-button" data-page="bantuan">Bantuan</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- HOME -->
+    <section id="home" class="page active">
+      <h1 class="hero-title">
+        Kenali Bahaya Narkoba<br>
+        Mulai Dari <span class="highlight">Sekarang</span>!
+      </h1>
+
+      <p class="hero-description">
+        Website ini dibuat sebagai media edukasi untuk membantu remaja
+        mengenali bahaya dan dampak penyalahgunaan narkoba.
+      </p>
+
+      <div class="button-group">
+        <button class="button button-primary" data-page="deteksi">
+          Mulai Deteksi
+        </button>
+        <button class="button button-secondary" data-page="edukasi">
+          Pelajari Edukasi
+        </button>
+      </div>
+
+      <div class="cards">
+        <article class="card feature-card">
+          <div class="icon">📖</div>
+          <h2>Edukasi</h2>
+          <p>Pelajari informasi lengkap tentang bahaya narkoba.</p>
+          <button class="text-link" data-page="edukasi">
+            Lihat Selengkapnya →
+          </button>
+        </article>
+
+        <article class="card feature-card">
+          <div class="icon">🔍</div>
+          <h2>Deteksi</h2>
+          <p>Kenali kondisi diri dengan pertanyaan sederhana.</p>
+          <button class="text-link" data-page="deteksi">
+            Mulai Deteksi →
+          </button>
+        </article>
+
+        <article class="card feature-card">
+          <div class="icon">♥</div>
+          <h2>Bantuan</h2>
+          <p>Dapatkan informasi tempat dan layanan bantuan.</p>
+          <button class="text-link" data-page="bantuan">
+            Lihat Bantuan →
+          </button>
+        </article>
+      </div>
+    </section>
+
+    <!-- EDUKASI -->
+    <section id="edukasi" class="page">
+      <h1 class="page-title">Edukasi Bahaya Narkoba</h1>
+      <p class="page-description">
+        Kenali apa itu narkoba, dampaknya, dan cara menghindarinya
+        agar masa depanmu tetap cerah.
+      </p>
+
+      <div class="education-list">
+        <article class="card education-card">
+          <div class="icon">?</div>
+          <div>
+            <h2>Apa Itu Narkoba?</h2>
+            <p>
+              Narkoba adalah zat atau obat yang dapat memengaruhi
+              sistem saraf.
+            </p>
+          </div>
+        </article>
+
+        <article class="card education-card">
+          <div class="icon icon-warning">!</div>
+          <div>
+            <h2>Dampak Penyalahgunaan</h2>
+            <ul>
+              <li>Mengganggu kesehatan fisik dan mental.</li>
+              <li>Menurunkan konsentrasi dan prestasi belajar.</li>
+              <li>Menimbulkan masalah dalam keluarga dan lingkungan sosial.</li>
+              <li>Dapat menyebabkan ketergantungan.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="card education-card">
+          <div class="icon icon-success">✓</div>
+          <div>
+            <h2>Cara Menghindari</h2>
+            <ul>
+              <li>Memilih pergaulan yang positif.</li>
+              <li>Berani menolak ajakan yang berisiko.</li>
+              <li>Mengikuti kegiatan yang bermanfaat.</li>
+              <li>Mencari bantuan dari orang yang dipercaya.</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- DETEKSI -->
+    <section id="deteksi" class="page">
+      <h1 class="page-title">Deteksi Dini, Jaga Masa Depan</h1>
+      <p class="page-description">
+        Jawab pertanyaan berikut sesuai kondisi yang kamu alami.
+        Hasilnya akan memberikan gambaran awal tentang kondisimu.
+      </p>
+
+      <div class="two-columns">
+        <form id="detectionForm" class="card">
+          <label class="question">
+            1. Apakah kamu pernah mendapatkan ajakan menggunakan zat
+            atau obat yang tidak sesuai?
+            <select name="answer" required>
+              <option value="">-- Pilih Jawaban --</option>
+              <option value="ya">Ya</option>
+              <option value="tidak">Tidak</option>
+            </select>
+          </label>
+
+          <label class="question">
+            2. Apakah kamu pernah merasa tertekan karena lingkungan
+            pergaulan sehingga sulit menolak ajakan tertentu?
+            <select name="answer" required>
+              <option value="">-- Pilih Jawaban --</option>
+              <option value="ya">Ya</option>
+              <option value="tidak">Tidak</option>
+            </select>
+          </label>
+
+          <label class="question">
+            3. Apakah kamu pernah merasa membutuhkan bantuan karena
+            menghadapi masalah terkait penyalahgunaan zat?
+            <select name="answer" required>
+              <option value="">-- Pilih Jawaban --</option>
+              <option value="ya">Ya</option>
+              <option value="tidak">Tidak</option>
+            </select>
+          </label>
+
+          <button type="submit" class="button button-primary submit-button">
+            Lihat Hasil
+          </button>
+
+          <div id="result" class="result"></div>
+        </form>
+
+        <aside class="note">
+          <h2>Ingat</h2>
+          <p>
+            Fitur deteksi ini bukan diagnosis medis, hanya sebagai
+            informasi awal dan edukasi.
+          </p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- BANTUAN -->
+    <section id="bantuan" class="page">
+      <h1 class="page-title">Jika Kamu Membutuhkan Bantuan</h1>
+      <p class="page-description">
+        Jangan menghadapi masalah ini sendirian. Kamu bisa bercerita
+        dengan orang tua, guru, atau tenaga kesehatan.
+      </p>
+
+      <div class="two-columns">
+        <div class="help-list">
+          <div class="card help-item">
+            <span class="icon">👤</span>
+            Orang tua dan keluarga yang dipercaya
+          </div>
+          <div class="card help-item">
+            <span class="icon">👤</span>
+            Guru atau guru BK di sekolah
+          </div>
+          <div class="card help-item">
+            <span class="icon">👤</span>
+            Tenaga kesehatan
+          </div>
+          <div class="card help-item">
+            <span class="icon">👤</span>
+            Layanan resmi pemerintah atau lembaga terkait
+          </div>
+        </div>
+
+        <aside class="note warning">
+          <h2>Catatan</h2>
+          <p>
+            Fitur deteksi pada website ini bukan diagnosis medis,
+            hanya digunakan sebagai informasi awal dan edukasi.
+          </p>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © 2026 Stop Narkoba | SMK Negeri 6 Kota Tangerang Selatan
+  </footer>
+
+  <script>
+    const pages = document.querySelectorAll(".page");
+    const navButtons = document.querySelectorAll(".nav-button");
+    const pageButtons = document.querySelectorAll("[data-page]");
+
+    function showPage(pageName) {
+      const selectedPage = document.getElementById(pageName);
+      if (!selectedPage) return;
+
+      pages.forEach((page) => {
+        page.classList.toggle("active", page.id === pageName);
+      });
+
+      navButtons.forEach((button) => {
+        button.classList.toggle(
+          "active",
+          button.dataset.page === pageName
+        );
+      });
+
+      history.replaceState(null, "", "#" + pageName);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    pageButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        showPage(button.dataset.page);
+      });
+    });
+
+    const initialPage = window.location.hash.replace("#", "") || "home";
+    showPage(initialPage);
+
+    const form = document.getElementById("detectionForm");
+    const result = document.getElementById("result");
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+
+      const answers = [...form.querySelectorAll("select")]
+        .map((select) => select.value);
+
+      if (answers.some((answer) => !answer)) {
+        result.textContent =
+          "Silakan jawab semua pertanyaan terlebih dahulu.";
+      } else {
+        const yesCount = answers.filter(
+          (answer) => answer === "ya"
+        ).length;
+
+        if (yesCount === 0) {
+          result.textContent =
+            "Bagus! Kamu berada di lingkungan yang cukup aman. " +
+            "Tetap jaga pergaulan positif.";
+        } else if (yesCount === 1) {
+          result.textContent =
+            "Kamu mungkin mulai menghadapi situasi berisiko. " +
+            "Tetap waspada dan berani menolak.";
+        } else {
+          result.textContent =
+            "Sebaiknya kamu berbicara dengan orang yang dipercaya " +
+            "atau tenaga kesehatan. Lihat halaman Bantuan.";
+        }
+      }
+
+      result.style.display = "block";
+    });
+  </script>
+</body>
+</html>
